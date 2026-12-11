@@ -2,23 +2,262 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز عبود ستور للموبايل | حساب Apple ID</title>
     <style>
-        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; background-color: #f0f0f0; }
-        .btn { width: 90%; padding: 15px; margin: 10px 0; border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; text-align: center; font-size: 16px; }
-        .blue { background-color: #5bc0de; } /* أزرق */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+        body {
+            background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: rgba(30, 41, 59, 0.58);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 26px;
+            padding: 30px 22px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+        }
+        .apple-badge {
+            width: 62px;
+            height: 62px;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 14px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+        }
+        .apple-badge svg {
+            width: 32px;
+            height: 32px;
+            fill: #f8fafc;
+        }
+        .store-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fbbf24;
+            margin-bottom: 6px;
+        }
+        .account-type {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+        }
+        .field-card {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 13px 15px;
+            margin-bottom: 14px;
+            text-align: right;
+            transition: border-color 0.2s;
+        }
+        .field-card:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+        .field-label {
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .field-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            direction: ltr;
+        }
+        .field-value {
+            font-family: 'SF Mono', Consolas, monospace;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #ffffff;
+            word-break: break-all;
+            text-align: left;
+            user-select: all;
+        }
+        .copy-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        }
+        .warnings-box {
+            margin-top: 20px;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            border-radius: 16px;
+            padding: 14px 15px;
+            text-align: right;
+        }
+        .warnings-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #fca5a5;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .warnings-list {
+            list-style: none;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #fecaca;
+        }
+        .warnings-list li {
+            position: relative;
+            padding-right: 14px;
+            margin-bottom: 7px;
+        }
+        .warnings-list li:last-child {
+            margin-bottom: 0;
+        }
+        .warnings-list li::before {
+            content: '•';
+            position: absolute;
+            right: 0;
+            color: #f87171;
+            font-weight: bold;
+        }
+        .appstore-note {
+            margin-top: 12px;
+            background: rgba(245, 158, 11, 0.09);
+            border: 1px dashed rgba(245, 158, 11, 0.35);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 12px;
+            line-height: 1.55;
+            color: #fde68a;
+            text-align: right;
+        }
+        .footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #64748b;
+        }
     </style>
 </head>
 <body>
-    <button class="btn blue" onclick="send('get_id')">🆔 اضغط هنا لمعرفة الـ ID الخاص بك</button>
 
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script>
-        let tg = window.Telegram.WebApp;
-        tg.expand();
-        function send(action) {
-            tg.sendData(action);
-            tg.close();
+<div class="container">
+    <div class="apple-badge">
+        <svg viewBox="0 0 384 512">
+            <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+        </svg>
+    </div>
+
+    <div class="store-name">مركز عبود ستور للموبايل</div>
+    <div class="account-type">حساب Apple ID جاهز</div>
+
+    <div class="field-card">
+        <div class="field-label">چيميل</div>
+        <div class="field-content">
+            <span class="field-value" id="email">storabood30@gmail.com</span>
+            <button class="copy-btn" onclick="copyValue('email', this)">نسخ</button>
+        </div>
+    </div>
+
+    <div class="field-card">
+        <div class="field-label">كلمة السر</div>
+        <div class="field-content">
+            <span class="field-value" id="pass">AAaa1212@@##</span>
+            <button class="copy-btn" onclick="copyValue('pass', this)">نسخ</button>
+        </div>
+    </div>
+
+    <div class="warnings-box">
+        <div class="warnings-title">⚠️ تنبيهات وتحذيرات مهمة</div>
+        <ul class="warnings-list">
+            <li>يُرجى الحفاظ على البطاقة وعدم تصوير الباركود أو مشاركته مع أي شخص.</li>
+            <li>المتجر غير مسؤول نهائياً في حال قام أي شخص بمسح الباركود أو الاطلاع على البيانات أو استخدامها نتيجة فقدان البطاقة أو تصويرها.</li>
+            <li>يُمنع تغيير كلمة السر أو بيانات الحساب بأي شكل من الأشكال.</li>
+        </ul>
+    </div>
+
+    <div class="appstore-note">
+        📌 <strong>ملاحظة:</strong> يُستخدم هذا الحساب لتنزيل التطبيقات من <strong>App Store</strong> فقط، ولا يُستخدم لتسجيل الدخول في <strong>iCloud</strong>.
+    </div>
+
+    <div class="footer">مركز عبود ستور للموبايل — نتمنى لكم تجربة مميزة</div>
+</div>
+
+<script>
+    function copyValue(id, button) {
+        const textToCopy = document.getElementById(id).innerText;
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(textToCopy).then(() => showSuccess(button));
+        } else {
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textArea);
+            showSuccess(button);
         }
-    </script>
+    }
+
+    function showSuccess(btn) {
+        const oldText = btn.innerText;
+        btn.innerText = 'تم النسخ ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+            btn.innerText = oldText;
+            btn.classList.remove('copied');
+        }, 1600);
+    }
+</script>
+
 </body>
 </html>
